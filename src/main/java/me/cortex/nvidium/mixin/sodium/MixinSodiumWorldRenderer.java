@@ -55,15 +55,10 @@ public abstract class MixinSodiumWorldRenderer implements INvidiumWorldRendererG
             if (pass == DefaultTerrainRenderPasses.CUTOUT) // Early exit, cutout will be rendered with SOLID
                 return;
 
-            try (RenderPass ignored = RenderSystem.getDevice()
-                    .createCommandEncoder()
-                    .createRenderPass(
-                            () -> "Nvidium Terrain",
-                            pass.getTarget().getColorTextureView(),
-                            Optional.empty(),
-                            pass.getTarget().getDepthTextureView(),
-                            OptionalDouble.empty()
-                    )) {
+
+                //System.out.println("RENDER");
+                this.getRenderer().renderFrame(pass, viewport, fogParameters, matrices, x, y, z, terrainSampler);
+                /*
                 GlStateManager._disableScissorTest();
                 GlStateManager._enableCull();
                 GlStateManager._enableDepthTest();
@@ -89,7 +84,7 @@ public abstract class MixinSodiumWorldRenderer implements INvidiumWorldRendererG
                 }
                 GlStateManager._depthMask(true);
                 GlStateManager._disableBlend(0);
-            }
+                */
         }
     }
 }
