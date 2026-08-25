@@ -83,7 +83,7 @@ public class GPUTiming {
 
 
         public void capture(int metadata) {
-            if (this.index > this.metadata.length) {
+            if (this.index >= this.metadata.length) {
                 throw new IllegalStateException();
             }
             int slot = this.index++;
