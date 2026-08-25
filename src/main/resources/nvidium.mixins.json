@@ -9,7 +9,6 @@
     "minecraft.MixinWindow",
     "minecraft.MixinLevelRenderer",
     "minecraft.TextureAtlasAccessor",
-    "sodium.MixinChunkBuilder",
     "sodium.MixinChunkBuilderMeshingTask",
     "sodium.MixinChunkBuildOutput",
     "sodium.MixinChunkJobQueue",
