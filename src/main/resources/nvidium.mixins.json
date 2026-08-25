@@ -18,6 +18,7 @@
     "sodium.MixinRenderRegionManager",
     "sodium.MixinRenderSection",
     "sodium.MixinRenderSectionManager",
+    "sodium.ViewportAccessor",
     "sodium.MixinSodiumOptionsGUI",
     "sodium.MixinSodiumWorldRenderer",
     "sodium.SodiumWorldRendererAccessor"
