@@ -50,6 +50,11 @@ public class RegionManager {
     }
 
     public void delete() {
+        for (Region region : this.regions) {
+            if (region != null) {
+                region.delete();
+            }
+        }
         this.regionBuffer.delete();
         this.sectionBuffer.delete();
     }
@@ -389,6 +394,11 @@ public class RegionManager {
     }
 
     public void destroy() {
+        for (Region region : this.regions) {
+            if (region != null) {
+                region.delete();
+            }
+        }
         this.sectionBuffer.delete();
         this.regionBuffer.delete();
     }

@@ -49,19 +49,24 @@ public class Shader extends GlObject {
 
         public Shader compile() {
             int program = GL20C.glCreateProgram();
-            int[] shaders = sources.entrySet().stream().mapToInt(a->createShader(a.getKey(), a.getValue())).toArray();
+            try {
+                int[] shaders = sources.entrySet().stream().mapToInt(a->createShader(a.getKey(), a.getValue())).toArray();
 
-            for (int i : shaders) {
-                GL20C.glAttachShader(program, i);
+                for (int i : shaders) {
+                    GL20C.glAttachShader(program, i);
+                }
+                GL20C.glLinkProgram(program);
+                for (int i : shaders) {
+                    GL20C.glDetachShader(program, i);
+                    GL20C.glDeleteShader(i);
+                }
+                printProgramLinkLog(program);
+                verifyProgramLinked(program);
+                return new Shader(program);
+            } catch (RuntimeException e) {
+                GL20C.glDeleteProgram(program);
+                throw e;
             }
-            GL20C.glLinkProgram(program);
-            for (int i : shaders) {
-                GL20C.glDetachShader(program, i);
-                GL20C.glDeleteShader(i);
-            }
-            printProgramLinkLog(program);
-            verifyProgramLinked(program);
-            return new Shader(program);
         }
 
 
@@ -77,6 +82,7 @@ public class Shader extends GlObject {
             int result = GL20C.glGetProgrami(program, GL20C.GL_LINK_STATUS);
 
             if (result != GL20C.GL_TRUE) {
+                GL20C.glDeleteProgram(program);
                 throw new RuntimeException("Shader program linking failed, see log for details");
             }
         }
